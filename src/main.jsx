@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
@@ -25,7 +24,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </ThemeProvider>
   </React.StrictMode>
 );
-=======
+/*
 // import { StrictMode } from 'react'
 // import { createRoot } from 'react-dom/client'
 // import './index.css'
@@ -48,4 +47,4 @@ createRoot(document.getElementById('root')).render(
         <App />
     </StrictMode>
 );
->>>>>>> aa965653704c934bb73c2fe0df3dae4257df4407
+*/

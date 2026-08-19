@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -52,7 +51,7 @@ function App() {
 }
 
 export default App;
-=======
+/*
 // import React, { useState, useEffect } from 'react';
 // import axios from 'axios';
 
@@ -234,7 +233,7 @@ export default App;
 
 //             {/* ================================
 //                 FORM
-//             ================================= */}
+//             ================================= * /}
 
 //             <form
 //                 onSubmit={handleSubmit}
@@ -273,7 +272,7 @@ export default App;
 
 //             {/* ================================
 //                 POSTS LIST
-//             ================================= */}
+//             ================================= * /}
 
 //             <ul
 //                 style={{
@@ -301,7 +300,7 @@ export default App;
 
 //                         <div>
 
-//                             {/* EDIT BUTTON */}
+//                             {/* EDIT BUTTON * /}
 
 //                             <button
 //                                 onClick={() => handleEdit(post)}
@@ -313,7 +312,7 @@ export default App;
 //                             </button>
 
 
-//                             {/* DELETE BUTTON */}
+//                             {/* DELETE BUTTON * /}
 
 //                             <button
 //                                 onClick={() => handleDelete(post.id)}
@@ -351,4 +350,4 @@ function App() {
 }
 
 export default App;
->>>>>>> aa965653704c934bb73c2fe0df3dae4257df4407
+*/
