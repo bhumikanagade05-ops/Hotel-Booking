@@ -18,7 +18,7 @@ function HotelCard({ hotel }) {
     <div className="hotel-card">
       <div className="hotel-image">
         <img
-          src={`${hotel.images[0]}?auto=format&fit=crop&w=800&q=80`}
+          src={`${hotel.images[0]}&auto=format&fit=crop&w=800&q=80`}
           alt={hotel.name}
         />
 

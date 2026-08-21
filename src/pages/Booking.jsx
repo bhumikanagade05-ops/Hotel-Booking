@@ -41,6 +41,7 @@ function Booking() {
   const {
     hotel,
     room,
+    roomSelections = [room],
     searchData,
   } = bookingData;
 
@@ -79,15 +80,10 @@ function Booking() {
       searchData.checkOut
     );
 
-    const pricing =
-      calculateBookingPrice({
-        roomPrice: room.price,
-        nights,
-        rooms:
-          room.quantity ||
-          searchData.rooms ||
-          1,
-      });
+    const pricing = roomSelections.reduce((total, selectedRoom) => {
+      const roomPricing = calculateBookingPrice({ roomPrice: selectedRoom.price, nights, rooms: selectedRoom.quantity || 1 });
+      return { subtotal: total.subtotal + roomPricing.subtotal, taxes: total.taxes + roomPricing.taxes, serviceFee: 500, total: total.total + roomPricing.total - 500 };
+    }, { subtotal: 0, taxes: 0, serviceFee: 500, total: 500 });
 
     // Prepare complete booking information.
     // This is NOT saved permanently yet.
@@ -99,10 +95,7 @@ function Booking() {
 
       nights,
 
-      rooms:
-        room.quantity ||
-        searchData.rooms ||
-        1,
+      rooms: roomSelections.reduce((total, selectedRoom) => total + (selectedRoom.quantity || 1), 0),
 
       subtotal: pricing.subtotal,
       taxes: pricing.taxes,
@@ -205,6 +198,7 @@ function Booking() {
         <BookingSummary
           hotel={hotel}
           room={room}
+          roomSelections={roomSelections}
           searchData={searchData}
         />
 

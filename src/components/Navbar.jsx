@@ -115,7 +115,10 @@ function Navbar() {
               <button className="logout-btn" onClick={() => { logout(); closeMenu(); }}>Logout</button>
             </div>
           ) : (
-            <Link className="login-btn" to="/auth" onClick={closeMenu}>Login / Sign Up</Link>
+            <div className="auth-links">
+              <Link className="login-btn" to="/auth?mode=login" onClick={closeMenu}>Log in</Link>
+              <Link className="signup-btn" to="/auth?mode=register" onClick={closeMenu}>Sign up</Link>
+            </div>
           )}
         </div>
 

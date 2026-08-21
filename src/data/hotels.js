@@ -102,7 +102,7 @@ const createRooms = (basePrice) => [
   },
 ];
 
-export const hotels = [
+const hotels = [
   {
     id: 1,
     name: "Royal Orchid Pune",
@@ -557,3 +557,12 @@ export const hotels = [
     rooms: createRooms(6800),
   },
 ];
+
+const personalizedHotels = hotels.map((hotel, hotelIndex) => ({
+  ...hotel,
+  images: hotel.images.map((image, imageIndex) => `${image}?sig=${hotelIndex + 1}-${imageIndex + 1}`),
+  video: "https://www.youtube.com/embed/Scxs7L0vhZ4",
+  coordinates: hotel.city === "Dubai" ? "25.1972,55.2744" : "18.5204,73.8567",
+}));
+
+export { personalizedHotels as hotels };

@@ -7,6 +7,7 @@ import {
 function BookingSummary({
   hotel,
   room,
+  roomSelections = [room],
   searchData,
 }) {
   if (!hotel || !room) return null;
@@ -16,21 +17,11 @@ function BookingSummary({
     searchData.checkOut
   );
 
-  const rooms =
-    room.quantity ||
-    searchData.rooms ||
-    1;
-
-  const {
-    subtotal,
-    taxes,
-    serviceFee,
-    total,
-  } = calculateBookingPrice({
-    roomPrice: room.price,
-    nights,
-    rooms,
-  });
+  const pricing = roomSelections.reduce((total, selectedRoom) => {
+    const roomPricing = calculateBookingPrice({ roomPrice: selectedRoom.price, nights, rooms: selectedRoom.quantity || 1 });
+    return { subtotal: total.subtotal + roomPricing.subtotal, taxes: total.taxes + roomPricing.taxes, serviceFee: 500, total: total.total + roomPricing.total - 500 };
+  }, { subtotal: 0, taxes: 0, serviceFee: 500, total: 500 });
+  const rooms = roomSelections.reduce((total, selectedRoom) => total + (selectedRoom.quantity || 1), 0);
 
   return (
     <div className="booking-summary card">
@@ -43,7 +34,7 @@ function BookingSummary({
 
       <div className="summary-row">
         <span>Room</span>
-        <strong>{room.name}</strong>
+        <strong>{roomSelections.map((selectedRoom) => `${selectedRoom.name} x${selectedRoom.quantity || 1}`).join(", ")}</strong>
       </div>
 
       <div className="summary-row">
@@ -59,21 +50,21 @@ function BookingSummary({
       <div className="summary-row">
         <span>Room Price</span>
         <strong>
-          {formatCurrency(subtotal)}
+          {formatCurrency(pricing.subtotal)}
         </strong>
       </div>
 
       <div className="summary-row">
         <span>Taxes</span>
         <strong>
-          {formatCurrency(taxes)}
+          {formatCurrency(pricing.taxes)}
         </strong>
       </div>
 
       <div className="summary-row">
         <span>Service Fee</span>
         <strong>
-          {formatCurrency(serviceFee)}
+          {formatCurrency(pricing.serviceFee)}
         </strong>
       </div>
 
@@ -83,7 +74,7 @@ function BookingSummary({
         <span>Total</span>
 
         <h2>
-          {formatCurrency(total)}
+          {formatCurrency(pricing.total)}
         </h2>
       </div>
     </div>

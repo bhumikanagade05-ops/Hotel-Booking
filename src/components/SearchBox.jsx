@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSearch } from "../context/SearchContext";
+import { getTodayString } from "../utils/bookingUtils";
 
 function SearchBox() {
   const navigate = useNavigate();
@@ -29,6 +30,10 @@ function SearchBox() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!formData.checkIn || !formData.checkOut || formData.checkOut <= formData.checkIn) {
+      return;
+    }
 
     setSearchData(formData);
     saveSearch(formData);
@@ -59,6 +64,7 @@ function SearchBox() {
         <input
           type="date"
           name="checkIn"
+          min={getTodayString()}
           value={formData.checkIn}
           onChange={handleChange}
         />
@@ -70,6 +76,7 @@ function SearchBox() {
         <input
           type="date"
           name="checkOut"
+          min={formData.checkIn || getTodayString()}
           value={formData.checkOut}
           onChange={handleChange}
         />

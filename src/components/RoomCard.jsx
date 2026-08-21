@@ -1,13 +1,11 @@
-import { useState } from "react";
 import { formatCurrency } from "../utils/bookingUtils";
 
 function RoomCard({
   room,
+  quantity = 0,
+  onQuantityChange,
   onSelect,
 }) {
-  const [quantity, setQuantity] =
-    useState(1);
-
   return (
     <div className="room-card">
       <div>
@@ -39,13 +37,9 @@ function RoomCard({
 
         <div className="quantity-selector">
           <button
+            type="button"
             onClick={() =>
-              setQuantity(
-                Math.max(
-                  1,
-                  quantity - 1
-                )
-              )
+              onQuantityChange(Math.max(0, quantity - 1))
             }
           >
             −
@@ -54,11 +48,8 @@ function RoomCard({
           <span>{quantity}</span>
 
           <button
-            onClick={() =>
-              setQuantity(
-                quantity + 1
-              )
-            }
+            type="button"
+            onClick={() => onQuantityChange(quantity + 1)}
           >
             +
           </button>
@@ -66,14 +57,10 @@ function RoomCard({
 
         <button
           className="btn btn-primary"
-          onClick={() =>
-            onSelect({
-              ...room,
-              quantity,
-            })
-          }
+          type="button"
+          onClick={() => onSelect(room)}
         >
-          Select Room
+          {quantity > 0 ? "Room added" : "Add room"}
         </button>
       </div>
     </div>

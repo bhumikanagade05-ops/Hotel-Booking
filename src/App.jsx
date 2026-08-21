@@ -17,11 +17,13 @@ import Flights from "./pages/Flights";
 import Auth from "./pages/Auth";
 import Payment from "./pages/Payment";
 import ProtectedRoute from "./components/ProtectedRoute";
+import BackButton from "./components/BackButton";
 function App() {
   return (
     <BrowserRouter>
       <div className="app">
         <Navbar />
+        <div className="container page-back"><BackButton /></div>
 
         <main>
           <Routes>

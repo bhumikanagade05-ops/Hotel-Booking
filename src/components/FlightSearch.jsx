@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getTodayString } from "../utils/bookingUtils";
 
 const FlightSearch = ({ onSearch }) => {
   const [from, setFrom] = useState("");
@@ -60,6 +61,7 @@ const FlightSearch = ({ onSearch }) => {
 
         <input
           type="date"
+          min={getTodayString()}
           value={date}
           onChange={(e) => setDate(e.target.value)}
         />

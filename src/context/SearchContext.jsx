@@ -4,14 +4,15 @@ import {
   useEffect,
   useState,
 } from "react";
+import { getTodayString } from "../utils/bookingUtils";
 
 const SearchContext = createContext();
 
 export const SearchProvider = ({ children }) => {
   const [searchData, setSearchData] = useState({
     destination: "",
-    checkIn: "",
-    checkOut: "",
+    checkIn: getTodayString(),
+    checkOut: getTodayString(),
     guests: 2,
     rooms: 1,
     category: "All Hotels",

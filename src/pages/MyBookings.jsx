@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import EmptyState from "../components/EmptyState";
 
 import { formatCurrency } from "../utils/bookingUtils";
+import { getTodayString } from "../utils/bookingUtils";
 import { getFromStorage, saveToStorage } from "../utils/storageUtils";
 import { useAuth } from "../context/AuthContext";
 
@@ -12,7 +13,10 @@ function MyBookings() {
   const { user } = useAuth();
 
   useEffect(() => {
-    const saved = getFromStorage("hotelBookings", []).filter((booking) => booking.userId === user.id);
+    const today = getTodayString();
+    const saved = getFromStorage("hotelBookings", []).filter(
+      (booking) => booking.userId === user.id && booking.searchData.checkOut >= today
+    );
 
     setBookings(saved);
   }, [user.id]);
@@ -58,7 +62,7 @@ function MyBookings() {
                 key={booking.id}
               >
                 <img
-                  src={`${booking.hotel.images[0]}?auto=format&fit=crop&w=500&q=80`}
+                  src={`${booking.hotel.images[0]}&auto=format&fit=crop&w=500&q=80`}
                   alt={
                     booking.hotel.name
                   }
@@ -75,9 +79,12 @@ function MyBookings() {
 
                   <p>
                     📍{" "}
-                    {
-                      booking.hotel.location
-                    }
+                    {booking.hotel.location}
+                  </p>
+
+                  <p>
+                    🛏{" "}
+                    {(booking.roomSelections || [booking.room]).map((room) => `${room.name} x${room.quantity || 1}`).join(", ")}
                   </p>
 
                   <p>

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import FlightSearch from "../components/FlightSearch";
 import FlightCard from "../components/FlightCard";
 import { flights } from "../data/flights";
+import { useAuth } from "../context/AuthContext";
 import "../styles/Flights.css";
 
 const Flights = () => {
@@ -16,6 +17,7 @@ const Flights = () => {
   const [sortBy, setSortBy] = useState("recommended");
   const [searched, setSearched] = useState(false);
   const [message, setMessage] = useState("");
+  const { user } = useAuth();
 
   const handleSearch = (data) => {
     setSearchData(data);
@@ -81,6 +83,8 @@ const Flights = () => {
     const existingBookings = JSON.parse(
       localStorage.getItem("flightBookings") || "[]"
     );
+
+    flightBooking.userId = user?.id || null;
 
     localStorage.setItem(
       "flightBookings",

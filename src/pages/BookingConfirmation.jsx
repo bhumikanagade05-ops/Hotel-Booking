@@ -62,7 +62,7 @@ function BookingConfirmation() {
 
           <div className="confirmation-summary">
             <img
-              src={`${booking.hotel.images[0]}?auto=format&fit=crop&w=500&q=80`}
+              src={`${booking.hotel.images[0]}&auto=format&fit=crop&w=500&q=80`}
               alt={booking.hotel.name}
             />
 
@@ -87,7 +87,7 @@ function BookingConfirmation() {
 
               <p>
                 🛏{" "}
-                {booking.room.name}
+                {(booking.roomSelections || [booking.room]).map((room) => `${room.name} x${room.quantity || 1}`).join(", ")}
               </p>
 
               <p>
